@@ -1,10 +1,13 @@
 # Readiness to Train
 
+**Discontinued · 22 December 2026**
+
+This repository preserves the final research code and reported findings. No further experiments or cluster deployments are planned. The results below are historical. The archive checks did not retrain the models.
+
 ### Causal Modelling of Player Readiness to Train in Professional Football
 
 A collaboration between **KU Leuven** and **OH Leuven** exploring whether causal machine learning can optimise daily training intensity decisions for professional football players.
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-proprietary-red.svg)](LICENSE)
 
 ---
@@ -77,7 +80,7 @@ The project uses **daily monitoring data** from OH Leuven covering **28 first-te
 
 ```
 Readiness-To-Train/
-├── data/
+├── data/                             # Local only, subject to the collaboration agreement
 │   ├── raw/                          # Original xlsx + Raw Data Dictionary.pdf
 │   └── processed/                    # RTT.xlsx + RTT Data Dictionary.pdf
 │
@@ -97,11 +100,11 @@ Readiness-To-Train/
 │   └── Experiment3.py
 │
 ├── src/
-│   ├── data/
+│   ├── data/                             # Local only, subject to the collaboration agreement
 │   │   ├── data_preprocessing.py     # Multi-dataset merge & feature engineering
 │   │   └── data_loader.py            # ML-ready dataset creation (lags, splits)
 │   ├── methods/
-│   │   └── dag_creator.py            # Causal DAG builder (player-specific)
+│   │   └── DAG_Creator.py            # Causal DAG builder (player-specific)
 │   ├── models/
 │   │   ├── lin_reg.py                # Ridge Regression (Optuna HPO)
 │   │   ├── log_reg.py                # Logistic Regression (Optuna HPO)
@@ -117,7 +120,8 @@ Readiness-To-Train/
 ├── images/DAGs/                      # 499 causal DAG visualizations (all players, all cycles)
 ├── Project Overview.pdf              # Problem statement & research design
 ├── Project Results.pdf               # Experimental findings & conclusions
-└── requirements.txt
+├── requirements.txt                  # Original dependency ranges
+└── requirements-windows.txt          # Versions present at closeout
 ```
 
 ---
@@ -134,28 +138,36 @@ Readiness-To-Train/
 
 ---
 
-## Quick Start
+## Inspecting the archive
 
-```bash
-# Install PyTorch with CUDA (required for TabPFN GPU)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+Read [Project Overview](<Project Overview.pdf>) and [Project Results](<Project Results.pdf>) for the study design and reported findings. The eight notebooks retain their analysis cells in the original order. Executed copies, player-level distributions, input workbooks, dictionaries and operational notes are kept outside the published files. Do not publish notebook outputs or local data. Earlier revisions can contain generated content.
 
-# Install remaining dependencies
-pip install -r requirements.txt
+### Recorded environment
 
-# Regenerate processed data from raw files
-python src/data/data_preprocessing.py
+The Windows environment at closeout used 64-bit CPython 3.14.0 and PyTorch 2.11.0 with the CUDA 12.8 build. The pinned package list records the environment found at closeout. It does not establish which exact versions were used in every historical run. The original requirements file is retained for context.
 
-# Run experiments
-python scripts/Experiment1.py
-python scripts/Experiment2.py
-python scripts/Experiment3.py
+For authorized offline inspection after dependency installation, use a dedicated environment outside the checkout. The following PowerShell commands assume uv and the recorded Python interpreter are installed. Start at the repository root with an unused environment path.
 
-# Generate reports and DAG visualizations
-python src/utils/generate_project_results.py
-python src/utils/generate_project_overview.py
-python src/utils/generate_visualizations.py
-```
+~~~powershell
+$envDir = Join-Path $HOME 'Project Work\Readiness-To-Train\.venv'
+$python = Join-Path $envDir 'Scripts\python.exe'
+if (Test-Path -LiteralPath $envDir) { throw 'Existing environment. Verify its owner before use.' }
+uv venv --python 3.14.0 --no-python-downloads $envDir
+if ($LASTEXITCODE) { throw 'Environment creation failed' }
+uv pip sync --python $python --link-mode copy --strict requirements-windows.txt
+if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+uv pip check --python $python
+if ($LASTEXITCODE) { throw 'Dependency validation failed' }
+& $python -B -m unittest discover -s tests
+~~~
+
+### Historical workflow
+
+The preprocessing and experiment scripts require authorized inputs and may overwrite local artifacts. A fresh clone lacks those inputs. Any future reproduction needs permission to use the data and any external model weights. Work on an isolated copy and keep the original reports intact.
+
+1. Prepare the private workbooks following the layout above. The original preprocessing entry point is `src/data/data_preprocessing.py`.
+2. The three historical entry points are `scripts/Experiment1.py`, `scripts/Experiment2.py` and `scripts/Experiment3.py`.
+3. Inspect the notebooks in numerical order. Report and DAG generation utilities live in `src/utils/`. The pinned [VSC Library](vsc-library/README.md) provides reference material only. No cluster deployment was verified for this study.
 
 ---
 
@@ -172,6 +184,3 @@ python src/utils/generate_visualizations.py
 ---
 
 *KU Leuven & OH Leuven*
-
-Shared HPC guidance is available in the read-only [VSC Library](vsc-library/README.md);
-project-specific cluster instructions belong in [docs/VSC.md](docs/VSC.md).

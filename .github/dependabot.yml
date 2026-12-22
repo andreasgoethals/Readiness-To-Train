@@ -8,6 +8,7 @@ updates:
       timezone: "Europe/Brussels"
     allow:
       - dependency-name: "vsc-library"
-    open-pull-requests-limit: 1
+    # Discontinued study. Keep the recorded infrastructure revision fixed.
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "docs"

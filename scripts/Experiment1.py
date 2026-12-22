@@ -239,7 +239,7 @@ def run_experiment(
     covariates : list of str
         Covariate columns to use as predictors.  Only columns available at
         morning-assessment time (before any training session) should be
-        included (see CLAUDE.md Temporal Semantics).
+        included. See the temporal alignment notes in src/data/data_loader.py.
     lag : int
         Number of lag steps, must be ≥ 1.  With lag=1 only row t covariates
         are used; with lag=3 rows t, t-1, t-2 are used (per-player grouping

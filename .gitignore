@@ -3,14 +3,17 @@
 # ===========================================================
 
 # -----------------------------------------------------------
-# Data (confidential, covered by NDA)
+# Restricted inputs, generated artifacts and local research notes
 # -----------------------------------------------------------
-data/raw/*.xlsx
-data/raw/*.pdf
-data/processed/*.xlsx
-data/processed/*.pdf
-# Keep distribution images for the repository
-!data/processed/*.png
+/data/
+/output/
+/docs/
+/AGENTS.md
+/CLAUDE.md
+.env.*
+!.env.example
+*.pem
+*.key
 
 # -----------------------------------------------------------
 # Generated DAG visualizations (regenerate via src/utils/generate_visualizations.py)

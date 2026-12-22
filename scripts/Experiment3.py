@@ -30,7 +30,7 @@ This experiment operates in two modes, controlled by the `mode` parameter:
     to receive harder sessions (confounding by indication), so the raw
     coefficient on Training Intensity Yesterday is BIASED toward zero or
     negative.  Valid causal estimation requires G-methods (G-computation,
-    IPTW/MSM — see CLAUDE.md §Methodological Framework).
+    IPTW/MSM — see the historical methodology notes).
 
 Two-mode comparison is the diagnostic:
   If prediction AUC >> causal_framing AUC: morning state predicts future
